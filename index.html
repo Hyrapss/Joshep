@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Özel Giriş Paneli</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffe6e6;
+            font-family: Arial, sans-serif;
+            flex-direction: column;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ortak Buton ve Giriş Alanı Tasarımı */
+        .btn {
+            font-size: 22px;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); /* Dumanlı Lacivert / Mavi Geçişi */
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            z-index: 2;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ŞİFRE EKRANI TASARIMI */
+        #sifreEkrani {
+            text-align: center;
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 4;
+        }
+
+        #sifreEkrani h2 {
+            color: #c9184a;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        #sifreInput {
+            font-size: 18px;
+            padding: 12px 20px;
+            width: 80%;
+            border: 2px solid #ffccd5;
+            border-radius: 25px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+
+        #sifreInput:focus {
+            border-color: #ff4d6d;
+        }
+
+        /* ANA SÜRPRİZ İÇERİKLERİ (BAŞLANGIÇTA GİZLİ) */
+        #anaButon {
+            display: none;
+        }
+
+        #buyukKalp {
+            display: none;
+            font-size: 100px;
+            cursor: pointer;
+            user-select: none;
+            animation: kalpAtisi 0.8s infinite alternate;
+            z-index: 3;
+        }
+
+        @keyframes kalpAtisi {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
+        #surprizAlani {
+            display: none;
+            text-align: center;
+            animation: acilisEfekti 0.8s ease-out;
+            z-index: 2;
+        }
+
+        #surprizAlani h1 {
+            font-family: 'Helvetica', sans-serif;
+            font-size: 2.5rem;
+            color: #c9184a;
+            margin-bottom: 20px;
+        }
+
+        .dogumGunuResmi {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 5px solid white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        #akiciYaziKutusu {
+            display: none;
+            width: 100%;
+            overflow: hidden;
+            background-color: #fff0f3;
+            padding: 15px 0;
+            margin-top: 25px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        #akanYazi {
+            display: inline-block;
+            white-space: nowrap;
+            font-family: 'Helvetica', sans-serif;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #ff0054;
+            padding-left: 100%;
+        }
+
+        /* ŞEFFAF İMZA */
+        .imza {
+            position: absolute;
+            bottom: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            font-weight: bold;
+            color: #000000;
+            opacity: 0.25;
+            letter-spacing: 2px;
+            z-index: 1;
+            user-select: none;
+        }
+
+        @keyframes acilisEfekti {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="dogumGunuMuzigi" src="sarki.mp3" preload="auto"></audio>
+
+    <div id="sifreEkrani">
+        <h2>Bu Sayfa Özeldir ❤ 💩</h2>
+        <input type="password" id="sifreInput" placeholder="Şifreyi giriniz...">
+        <br>
+        <button class="btn" onclick="sifreKontrol()">Giriş Yap</button>
+    </div>
+
+    <button id="anaButon" class="btn" onclick="aksiyon()">Tıkla</button>
+
+    <div id="buyukKalp" onclick="kalbeTiklandi()">❤</div>
+
+    <div id="surprizAlani">
+        <h1>Makarayız abi YKSde 30k yaparız abi</h1>
+        <img src="resim.jpg" alt="Doğum Günü" class="dogumGunuResmi">
+    </div>
+
+    <div id="akiciYaziKutusu">
+        <div id="akanYazi"></div>
+    </div>
+
+    <div class="imza">-hira</div>
+
+    <script>
+        const OZEL_SIFRE = "cukubik"; 
+
+        function sifreKontrol() {
+            const girilenSifre = document.getElementById("sifreInput").value;
+            
+            if (girilenSifre === OZEL_SIFRE) {
+                let panel = document.getElementById("sifreEkrani");
+                panel.parentNode.removeChild(panel);
+                document.getElementById("anaButon").style.display = "block";
+            } else {
+                alert("LAN İT, YANLIŞ YAZDIN 💩");
+                document.getElementById("sifreInput").value = "";
+            }
+        }
+
+        let sayac = 0;
+
+        function aksiyon() {
+            sayac++;
+            if (sayac === 1) {
+                document.getElementById("anaButon").innerText = "Emin misin?";
+            } 
+            else if (sayac === 2) {
+                let buton = document.getElementById("anaButon");
+                buton.parentNode.removeChild(buton);
+                document.getElementById("buyukKalp").style.display = "block";
+            }
+        }
+
+        function kalbeTiklandi() {
+            let kalp = document.getElementById("buyukKalp");
+            kalp.parentNode.removeChild(kalp);
+
+            let muzik = document.getElementById("dogumGunuMuzigi");
+            
+            // 2 dakika 37 saniye = 157 saniye
+            muzik.currentTime = 157; 
+
+            muzik.play().catch(error => {
+                console.log("Müzik çalma hatası:", error);
+            });
+
+            document.getElementById("surprizAlani").style.display = "block";
+
+            const uzunYazi = "sen aklına koyduğun herşeyi başarırsın çünkü senin muqammal bi ZEKAN ve KALBİNDE varrr -AKADEMİK KARİYER ÇAKMA YELEKÇİ ÇOCUK";
+            const yaziElementi = document.getElementById("akanYazi");
+            const kutuElementi = document.getElementById("akiciYaziKutusu");
+
+            yaziElementi.innerText = uzunYazi;
+            kutuElementi.style.display = "block";
+
+            const yaziGenisligi = yaziElementi.offsetWidth;
+            const stil = document.createElement('style');
+            stil.innerHTML = `
+                @keyframes sagdanSolaAksin {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-${yaziGenisligi + 50}px); }
+                }
+            `;
+            document.head.appendChild(stil);
+            yaziElementi.style.animation = "sagdanSolaAksin 10s linear infinite";
+        }
+    </script>
+
+</body>
+</html>
